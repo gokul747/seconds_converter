@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Time to Seconds Converter - Standalone</title>
+</head>
+<body>
+<h1>Convert Time to Seconds</h1>
+<form id="convertForm">
+  <label>Minutes: <input type="number" id="minutes" value="0"></label><br><br>
+  <label>Hours: <input type="number" id="hours" value="0"></label><br><br>
+  <input type="submit" value="Convert to Seconds">
+</form>
+<div id="result"></div>
+<script>
+document.getElementById('convertForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const minutes = parseInt(document.getElementById('minutes').value) || 0;
+  const hours = parseInt(document.getElementById('hours').value) || 0;
+  const totalSeconds = minutes * 60 + hours * 3600;
+  document.getElementById('result').innerHTML = '<h2>Total Seconds: ' + totalSeconds + '</h2>';
+});
+</script>
+</body>
+</html>
